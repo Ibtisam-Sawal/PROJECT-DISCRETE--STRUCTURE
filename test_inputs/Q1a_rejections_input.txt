@@ -1,0 +1,15 @@
+1
+p & q & r & s & t | p
+1
+pq & r | s -> p & q | r
+1
+p & q | ~r -> s
+1
+p & q | r & s | p & q | r & s | p & q | r & s
+1
+(p & q | r -> s & p | q
+1
+p & | q -> r & s | p & q
+1
+p & q # r -> s & p | q
+0
