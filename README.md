@@ -3,9 +3,6 @@
  C++ implementation of Question 1 (a), Question 1 (b) and Question 2
 =====================================================================
 Group(17) members: MUHAMMAD IBTISAM SAWAL /  ZEESHAN ALI
-(Also fill in the names at the top of each .cpp file.)
-
-
 1. WHAT IS IN THIS FOLDER
 ---------------------------------------------------------------------
  Q1a_Logic_Simplifier.cpp     Q1 (a)  step-by-step simplification with the 13 laws
