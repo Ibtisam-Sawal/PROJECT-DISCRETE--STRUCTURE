@@ -1,0 +1,69 @@
+=============================================================
+  Q1 (a)  Propositional Logic - Simplification Using Laws
+=============================================================
+Type operators as:  NOT ~   AND &   OR |   IMPLIES ->   IFF <->
+(Unicode symbols are accepted too.)  Constants: T and F
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: p & q & r & s & t | p
+Rejected: more than 4 distinct variables.
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: pq & r | s -> p & q | r
+Rejected: variable "pq" is longer than 1 character.
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: p & q | ~r -> s
+Rejected: equation has 8 tokens (minimum is 10).
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: p & q | r & s | p & q | r & s | p & q | r & s
+Rejected: equation has 23 tokens (maximum is 20).
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: (p & q | r -> s & p | q
+Rejected: unbalanced parentheses (1 '(' not closed).
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: p & | q -> r & s | p & q
+Rejected: two operators in a row ('&' followed by '|').
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: p & q # r -> s & p | q
+Rejected: unknown symbol '#'.
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 0
+
+Program ended.

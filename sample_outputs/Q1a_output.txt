@@ -1,0 +1,245 @@
+=============================================================
+  Q1 (a)  Propositional Logic - Simplification Using Laws
+=============================================================
+Type operators as:  NOT ~   AND &   OR |   IMPLIES ->   IFF <->
+(Unicode symbols are accepted too.)  Constants: T and F
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: ~(p | (~p & q)) & (r | ~r) & s
+
+Original: ~(p | (~p & q)) & (r | ~r) & s
+Read as : (¬(p ∨ (¬p ∧ q)) ∧ (r ∨ ¬r)) ∧ s   (14 tokens, 4 variables)
+
+Step 1: ((¬p ∧ ¬(¬p ∧ q)) ∧ (r ∨ ¬r)) ∧ s      [De Morgan's Law]
+Step 2: ((¬p ∧ (¬¬p ∨ ¬q)) ∧ (r ∨ ¬r)) ∧ s      [De Morgan's Law]
+Step 3: ((¬p ∧ (p ∨ ¬q)) ∧ (r ∨ ¬r)) ∧ s      [Double Negation Law]
+Step 4: ((¬p ∧ (p ∨ ¬q)) ∧ T) ∧ s      [Negation Law]
+Step 5: (¬p ∧ (p ∨ ¬q)) ∧ s      [Identity Law]
+Step 6: ((¬p ∧ p) ∨ (¬p ∧ ¬q)) ∧ s      [Distributive Law]
+Step 7: (F ∨ (¬p ∧ ¬q)) ∧ s      [Negation Law]
+Step 8: (¬p ∧ ¬q) ∧ s      [Identity Law]
+Step 9: ¬p ∧ (¬q ∧ s)      [Associative Law]
+
+Final: ¬p ∧ (¬q ∧ s)
+
+Truth tables of the original and the simplified equation:
+ p | q | r | s | Original | Simplified
+---+---+---+---+----------+-----------
+ T | T | T | T |    F     |     F
+ T | T | T | F |    F     |     F
+ T | T | F | T |    F     |     F
+ T | T | F | F |    F     |     F
+ T | F | T | T |    F     |     F
+ T | F | T | F |    F     |     F
+ T | F | F | T |    F     |     F
+ T | F | F | F |    F     |     F
+ F | T | T | T |    F     |     F
+ F | T | T | F |    F     |     F
+ F | T | F | T |    F     |     F
+ F | T | F | F |    F     |     F
+ F | F | T | T |    T     |     T
+ F | F | T | F |    F     |     F
+ F | F | F | T |    T     |     T
+ F | F | F | F |    F     |     F
+
+Truth-table check: EQUIVALENT
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: (p <-> q) & (p | q) | (r & F)
+
+Original: (p <-> q) & (p | q) | (r & F)
+Read as : ((p ↔ q) ∧ (p ∨ q)) ∨ (r ∧ F)   (11 tokens, 3 variables)
+
+Step 1: (((p → q) ∧ (q → p)) ∧ (p ∨ q)) ∨ (r ∧ F)      [Biconditional Law]
+Step 2: (((¬p ∨ q) ∧ (q → p)) ∧ (p ∨ q)) ∨ (r ∧ F)      [Conditional Law]
+Step 3: (((¬p ∨ q) ∧ (¬q ∨ p)) ∧ (p ∨ q)) ∨ (r ∧ F)      [Conditional Law]
+Step 4: (((¬p ∨ q) ∧ (¬q ∨ p)) ∧ (p ∨ q)) ∨ F      [Domination Law]
+Step 5: ((¬p ∨ q) ∧ (¬q ∨ p)) ∧ (p ∨ q)      [Identity Law]
+Step 6: (¬p ∨ q) ∧ ((¬q ∨ p) ∧ (p ∨ q))      [Associative Law]
+Step 7: (¬p ∨ q) ∧ (p ∨ (¬q ∧ q))      [Distributive Law (factoring)]
+Step 8: (¬p ∨ q) ∧ (p ∨ F)      [Negation Law]
+Step 9: (¬p ∨ q) ∧ p      [Identity Law]
+Step 10: (¬p ∧ p) ∨ (q ∧ p)      [Distributive Law]
+Step 11: F ∨ (q ∧ p)      [Negation Law]
+Step 12: q ∧ p      [Identity Law]
+Step 13: p ∧ q      [Commutative Law]
+
+Final: p ∧ q
+
+Truth tables of the original and the simplified equation:
+ p | q | r | Original | Simplified
+---+---+---+----------+-----------
+ T | T | T |    T     |     T
+ T | T | F |    T     |     T
+ T | F | T |    F     |     F
+ T | F | F |    F     |     F
+ F | T | T |    F     |     F
+ F | T | F |    F     |     F
+ F | F | T |    F     |     F
+ F | F | F |    F     |     F
+
+Truth-table check: EQUIVALENT
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: (~q -> ~p) & (p | (p & s)) & (r & r)
+
+Original: (~q -> ~p) & (p | (p & s)) & (r & r)
+Read as : ((¬q → ¬p) ∧ (p ∨ (p ∧ s))) ∧ (r ∧ r)   (15 tokens, 4 variables)
+
+Step 1: ((p → q) ∧ (p ∨ (p ∧ s))) ∧ (r ∧ r)      [Contrapositive Law (with Double Negation)]
+Step 2: ((¬p ∨ q) ∧ (p ∨ (p ∧ s))) ∧ (r ∧ r)      [Conditional Law]
+Step 3: ((¬p ∨ q) ∧ (p ∨ (p ∧ s))) ∧ r      [Idempotent Law]
+Step 4: ((¬p ∨ q) ∧ p) ∧ r      [Absorption Law]
+Step 5: ((¬p ∧ p) ∨ (q ∧ p)) ∧ r      [Distributive Law]
+Step 6: (F ∨ (q ∧ p)) ∧ r      [Negation Law]
+Step 7: (q ∧ p) ∧ r      [Identity Law]
+Step 8: q ∧ (p ∧ r)      [Associative Law]
+
+Final: q ∧ (p ∧ r)
+
+Truth tables of the original and the simplified equation:
+ p | q | r | s | Original | Simplified
+---+---+---+---+----------+-----------
+ T | T | T | T |    T     |     T
+ T | T | T | F |    T     |     T
+ T | T | F | T |    F     |     F
+ T | T | F | F |    F     |     F
+ T | F | T | T |    F     |     F
+ T | F | T | F |    F     |     F
+ T | F | F | T |    F     |     F
+ T | F | F | F |    F     |     F
+ F | T | T | T |    F     |     F
+ F | T | T | F |    F     |     F
+ F | T | F | T |    F     |     F
+ F | T | F | F |    F     |     F
+ F | F | T | T |    F     |     F
+ F | F | T | F |    F     |     F
+ F | F | F | T |    F     |     F
+ F | F | F | F |    F     |     F
+
+Truth-table check: EQUIVALENT
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: (p & q) | (p & ~q) | (r & T) | F
+
+Original: (p & q) | (p & ~q) | (r & T) | F
+Read as : (((p ∧ q) ∨ (p ∧ ¬q)) ∨ (r ∧ T)) ∨ F   (14 tokens, 3 variables)
+
+Step 1: ((p ∧ q) ∨ (p ∧ ¬q)) ∨ (r ∧ T)      [Identity Law]
+Step 2: ((p ∧ q) ∨ (p ∧ ¬q)) ∨ r      [Identity Law]
+Step 3: (p ∧ (q ∨ ¬q)) ∨ r      [Distributive Law (factoring)]
+Step 4: (p ∧ T) ∨ r      [Negation Law]
+Step 5: p ∨ r      [Identity Law]
+
+Final: p ∨ r
+
+Truth tables of the original and the simplified equation:
+ p | q | r | Original | Simplified
+---+---+---+----------+-----------
+ T | T | T |    T     |     T
+ T | T | F |    T     |     T
+ T | F | T |    T     |     T
+ T | F | F |    T     |     T
+ F | T | T |    T     |     T
+ F | T | F |    F     |     F
+ F | F | T |    T     |     T
+ F | F | F |    F     |     F
+
+Truth-table check: EQUIVALENT
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 1
+Enter equation: (q | p) & (p | q) & ~(~r) | (s & ~s)
+
+Original: (q | p) & (p | q) & ~(~r) | (s & ~s)
+Read as : (((q ∨ p) ∧ (p ∨ q)) ∧ ¬¬r) ∨ (s ∧ ¬s)   (16 tokens, 4 variables)
+
+Step 1: (((q ∨ p) ∧ (p ∨ q)) ∧ r) ∨ (s ∧ ¬s)      [Double Negation Law]
+Step 2: (((q ∨ p) ∧ (p ∨ q)) ∧ r) ∨ F      [Negation Law]
+Step 3: ((q ∨ p) ∧ (p ∨ q)) ∧ r      [Identity Law]
+Step 4: (q ∨ (p ∧ p)) ∧ r      [Distributive Law (factoring)]
+Step 5: (q ∨ p) ∧ r      [Idempotent Law]
+Step 6: r ∧ (q ∨ p)      [Commutative Law]
+Step 7: r ∧ (p ∨ q)      [Commutative Law]
+
+Final: r ∧ (p ∨ q)
+
+Truth tables of the original and the simplified equation:
+ p | q | r | s | Original | Simplified
+---+---+---+---+----------+-----------
+ T | T | T | T |    T     |     T
+ T | T | T | F |    T     |     T
+ T | T | F | T |    F     |     F
+ T | T | F | F |    F     |     F
+ T | F | T | T |    T     |     T
+ T | F | T | F |    T     |     T
+ T | F | F | T |    F     |     F
+ T | F | F | F |    F     |     F
+ F | T | T | T |    T     |     T
+ F | T | T | F |    T     |     T
+ F | T | F | T |    F     |     F
+ F | T | F | F |    F     |     F
+ F | F | T | T |    F     |     F
+ F | F | T | F |    F     |     F
+ F | F | F | T |    F     |     F
+ F | F | F | F |    F     |     F
+
+Truth-table check: EQUIVALENT
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 2
+
+Verification of the 13 laws by truth tables
+---------------------------------------------------------------
+1  Identity         p ∧ T ≡ p                           holds (EQUIVALENT)
+1  Identity         p ∨ F ≡ p                           holds (EQUIVALENT)
+2  Domination       p ∨ T ≡ T                           holds (EQUIVALENT)
+2  Domination       p ∧ F ≡ F                           holds (EQUIVALENT)
+3  Idempotent       p ∨ p ≡ p                           holds (EQUIVALENT)
+3  Idempotent       p ∧ p ≡ p                           holds (EQUIVALENT)
+4  Double Negation  ¬¬p ≡ p                             holds (EQUIVALENT)
+5  Negation         p ∨ ¬p ≡ T                          holds (EQUIVALENT)
+5  Negation         p ∧ ¬p ≡ F                          holds (EQUIVALENT)
+6  Commutative      p ∨ q ≡ q ∨ p                       holds (EQUIVALENT)
+6  Commutative      p ∧ q ≡ q ∧ p                       holds (EQUIVALENT)
+7  Associative      (p ∨ q) ∨ r ≡ p ∨ (q ∨ r)           holds (EQUIVALENT)
+7  Associative      (p ∧ q) ∧ r ≡ p ∧ (q ∧ r)           holds (EQUIVALENT)
+8  Distributive     p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)     holds (EQUIVALENT)
+8  Distributive     p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)     holds (EQUIVALENT)
+9  De Morgan's      ¬(p ∧ q) ≡ ¬p ∨ ¬q                  holds (EQUIVALENT)
+9  De Morgan's      ¬(p ∨ q) ≡ ¬p ∧ ¬q                  holds (EQUIVALENT)
+10 Absorption       p ∨ (p ∧ q) ≡ p                     holds (EQUIVALENT)
+10 Absorption       p ∧ (p ∨ q) ≡ p                     holds (EQUIVALENT)
+11 Conditional      p → q ≡ ¬p ∨ q                      holds (EQUIVALENT)
+12 Biconditional    p ↔ q ≡ (p → q) ∧ (q → p)           holds (EQUIVALENT)
+13 Contrapositive   p → q ≡ ¬q → ¬p                     holds (EQUIVALENT)
+
+-------------------- MENU --------------------
+1. Simplify a propositional equation
+2. Verify all 13 laws with truth tables
+0. Exit
+Enter choice: 0
+
+Program ended.

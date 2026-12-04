@@ -1,0 +1,101 @@
+=============================================================
+        Q2  Graph Theory - Adjacency Matrix Program
+=============================================================
+
+Choose the graph:
+1. Test Graph 1 (A, B, C, D, E, F, G)
+2. Test Graph 2 (students S1-S3 and courses C1-C4)
+3. Enter my own graph (vertices, edges)
+Enter choice: 2
+Test Graph 2 loaded (7 vertices, 5 edges).
+
+Adjacency matrix (7 vertices, 5 edges):
+      S1  S2  S3  C1  C2  C3  C4  
+  S1  0   0   0   1   1   0   0   
+  S2  0   0   0   0   1   0   0   
+  S3  0   0   0   0   0   1   1   
+  C1  1   0   0   0   0   0   0   
+  C2  1   1   0   0   0   0   0   
+  C3  0   0   1   0   0   0   0   
+  C4  0   0   1   0   0   0   0   
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 1
+
+================ PART (a) : BIPARTITE CHECK ================
+
+Adjacency matrix (7 vertices, 5 edges):
+      S1  S2  S3  C1  C2  C3  C4  
+  S1  0   0   0   1   1   0   0   
+  S2  0   0   0   0   1   0   0   
+  S3  0   0   0   0   0   1   1   
+  C1  1   0   0   0   0   0   0   
+  C2  1   1   0   0   0   0   0   
+  C3  0   0   1   0   0   0   0   
+  C4  0   0   1   0   0   0   0   
+
+BFS 2-colouring, round 1 (every component is checked):
+Components checked: 2
+Result: the graph IS bipartite. The two disjoint vertex sets are:
+Set 1 = {S1, S2, S3}
+Set 2 = {C1, C2, C3, C4}
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 3
+
+================ PART (c) : KRUSKAL'S ALGORITHM ================
+
+Requirement 1: weighted - give every edge a positive weight
+Use the weights from the project table? (y/n): y
+  S1-C1 = 2
+  S1-C2 = 4
+  S2-C2 = 1
+  S3-C3 = 3
+  S3-C4 = 5
+
+Requirement 2: undirected - adjacency matrix is symmetric, so the graph is undirected.
+
+Requirement 3: connected
+  Number of components: 2
+  Component 1: {S1, S2, C1, C2}
+  Component 2: {S3, C3, C4}
+  The graph is disconnected, so no spanning tree exists yet.
+  Added edge S2-C3 with weight 6 (different sets, graph stays bipartite)
+  The graph is now connected.
+
+Edges sorted by weight:
+  S2-C2(1) S1-C1(2) S3-C3(3) S1-C2(4) S3-C4(5) S2-C3(6)
+
+Kruskal's algorithm (Union-Find detects cycles):
+  S2-C2 (1)  ACCEPTED
+  S1-C1 (2)  ACCEPTED
+  S3-C3 (3)  ACCEPTED
+  S1-C2 (4)  ACCEPTED
+  S3-C4 (5)  ACCEPTED
+  S2-C3 (6)  ACCEPTED
+
+MST edges (6): S2-C2 (1), S1-C1 (2), S3-C3 (3), S1-C2 (4), S3-C4 (5), S2-C3 (6)
+Total weight = 21
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 0
+
+Program ended.

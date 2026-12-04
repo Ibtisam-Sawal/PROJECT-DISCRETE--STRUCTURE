@@ -1,0 +1,336 @@
+=============================================================
+  Q1 (b)  Testing Rules of Inference with Truth Tables
+=============================================================
+Type operators as:  NOT ~   AND &   OR |   IMPLIES ->   IFF <->
+
+-------------------- MENU --------------------
+1. Test the 9 rules of inference
+2. Run the 6 test cases from the project
+3. Test your own argument
+0. Exit
+Enter choice: 1
+
+==================================================================
+Rule 1: Modus Ponens
+==================================================================
+Argument : p → q, p  ∴  q
+Result   : Valid
+
+ p | q | p → q | p | ∴ q |
+---+---+-------+---+-----+
+ T | T |   T   | T |  T  |  <-- critical row
+ T | F |   F   | T |  F  |
+ F | T |   T   | F |  T  |
+ F | F |   T   | F |  F  |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 2: Modus Tollens
+==================================================================
+Argument : p → q, ¬q  ∴  ¬p
+Result   : Valid
+
+ p | q | p → q | ¬q | ∴ ¬p |
+---+---+-------+----+------+
+ T | T |   T   | F  |  F   |
+ T | F |   F   | T  |  F   |
+ F | T |   T   | F  |  T   |
+ F | F |   T   | T  |  T   |  <-- critical row
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 3: Hypothetical Syllogism
+==================================================================
+Argument : p → q, q → r  ∴  p → r
+Result   : Valid
+
+ p | q | r | p → q | q → r | ∴ p → r |
+---+---+---+-------+-------+---------+
+ T | T | T |   T   |   T   |    T    |  <-- critical row
+ T | T | F |   T   |   F   |    F    |
+ T | F | T |   F   |   T   |    T    |
+ T | F | F |   F   |   T   |    F    |
+ F | T | T |   T   |   T   |    T    |  <-- critical row
+ F | T | F |   T   |   F   |    T    |
+ F | F | T |   T   |   T   |    T    |  <-- critical row
+ F | F | F |   T   |   T   |    T    |  <-- critical row
+
+Critical rows (all premises true): 4. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 4: Disjunctive Syllogism
+==================================================================
+Argument : p ∨ q, ¬p  ∴  q
+Result   : Valid
+
+ p | q | p ∨ q | ¬p | ∴ q |
+---+---+-------+----+-----+
+ T | T |   T   | F  |  T  |
+ T | F |   T   | F  |  F  |
+ F | T |   T   | T  |  T  |  <-- critical row
+ F | F |   F   | T  |  F  |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 5: Addition
+==================================================================
+Argument : p  ∴  p ∨ q
+Result   : Valid
+
+ p | q | p | ∴ p ∨ q |
+---+---+---+---------+
+ T | T | T |    T    |  <-- critical row
+ T | F | T |    T    |  <-- critical row
+ F | T | F |    T    |
+ F | F | F |    F    |
+
+Critical rows (all premises true): 2. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 6: Simplification
+==================================================================
+Argument : p ∧ q  ∴  p
+Result   : Valid
+
+ p | q | p ∧ q | ∴ p |
+---+---+-------+-----+
+ T | T |   T   |  T  |  <-- critical row
+ T | F |   F   |  T  |
+ F | T |   F   |  F  |
+ F | F |   F   |  F  |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 7: Conjunction
+==================================================================
+Argument : p, q  ∴  p ∧ q
+Result   : Valid
+
+ p | q | p | q | ∴ p ∧ q |
+---+---+---+---+---------+
+ T | T | T | T |    T    |  <-- critical row
+ T | F | T | F |    F    |
+ F | T | F | T |    F    |
+ F | F | F | F |    F    |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 8: Resolution
+==================================================================
+Argument : p ∨ q, ¬p ∨ r  ∴  q ∨ r
+Result   : Valid
+
+ p | q | r | p ∨ q | ¬p ∨ r | ∴ q ∨ r |
+---+---+---+-------+--------+---------+
+ T | T | T |   T   |   T    |    T    |  <-- critical row
+ T | T | F |   T   |   F    |    T    |
+ T | F | T |   T   |   T    |    T    |  <-- critical row
+ T | F | F |   T   |   F    |    F    |
+ F | T | T |   T   |   T    |    T    |  <-- critical row
+ F | T | F |   T   |   T    |    T    |  <-- critical row
+ F | F | T |   F   |   T    |    T    |
+ F | F | F |   F   |   T    |    F    |
+
+Critical rows (all premises true): 4. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Rule 9: Constructive Dilemma
+==================================================================
+Argument : (p → q) ∧ (r → s), p ∨ r  ∴  q ∨ s
+Result   : Valid
+
+ p | q | r | s | (p → q) ∧ (r → s) | p ∨ r | ∴ q ∨ s |
+---+---+---+---+-------------------+-------+---------+
+ T | T | T | T |         T         |   T   |    T    |  <-- critical row
+ T | T | T | F |         F         |   T   |    T    |
+ T | T | F | T |         T         |   T   |    T    |  <-- critical row
+ T | T | F | F |         T         |   T   |    T    |  <-- critical row
+ T | F | T | T |         F         |   T   |    T    |
+ T | F | T | F |         F         |   T   |    F    |
+ T | F | F | T |         F         |   T   |    T    |
+ T | F | F | F |         F         |   T   |    F    |
+ F | T | T | T |         T         |   T   |    T    |  <-- critical row
+ F | T | T | F |         F         |   T   |    T    |
+ F | T | F | T |         T         |   F   |    T    |
+ F | T | F | F |         T         |   F   |    T    |
+ F | F | T | T |         T         |   T   |    T    |  <-- critical row
+ F | F | T | F |         F         |   T   |    F    |
+ F | F | F | T |         T         |   F   |    T    |
+ F | F | F | F |         T         |   F   |    F    |
+
+Critical rows (all premises true): 5. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+Summary of the rules of inference
+---------------------------------------
+1. Modus Ponens              Valid
+2. Modus Tollens             Valid
+3. Hypothetical Syllogism    Valid
+4. Disjunctive Syllogism     Valid
+5. Addition                  Valid
+6. Simplification            Valid
+7. Conjunction               Valid
+8. Resolution                Valid
+9. Constructive Dilemma      Valid
+
+-------------------- MENU --------------------
+1. Test the 9 rules of inference
+2. Run the 6 test cases from the project
+3. Test your own argument
+0. Exit
+Enter choice: 2
+
+==================================================================
+Test case 1
+==================================================================
+Argument : p → q, p  ∴  q
+Result   : Valid
+
+ p | q | p → q | p | ∴ q |
+---+---+-------+---+-----+
+ T | T |   T   | T |  T  |  <-- critical row
+ T | F |   F   | T |  F  |
+ F | T |   T   | F |  T  |
+ F | F |   T   | F |  F  |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Test case 2
+==================================================================
+Argument : p → q, q → r  ∴  p → r
+Result   : Valid
+
+ p | q | r | p → q | q → r | ∴ p → r |
+---+---+---+-------+-------+---------+
+ T | T | T |   T   |   T   |    T    |  <-- critical row
+ T | T | F |   T   |   F   |    F    |
+ T | F | T |   F   |   T   |    T    |
+ T | F | F |   F   |   T   |    F    |
+ F | T | T |   T   |   T   |    T    |  <-- critical row
+ F | T | F |   T   |   F   |    T    |
+ F | F | T |   T   |   T   |    T    |  <-- critical row
+ F | F | F |   T   |   T   |    T    |  <-- critical row
+
+Critical rows (all premises true): 4. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Test case 3
+==================================================================
+Argument : p ∨ q, ¬p  ∴  q
+Result   : Valid
+
+ p | q | p ∨ q | ¬p | ∴ q |
+---+---+-------+----+-----+
+ T | T |   T   | F  |  T  |
+ T | F |   T   | F  |  F  |
+ F | T |   T   | T  |  T  |  <-- critical row
+ F | F |   F   | T  |  F  |
+
+Critical rows (all premises true): 1. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+==================================================================
+Test case 4
+==================================================================
+Argument : p → q, q  ∴  p
+Result   : False   (the argument is NOT valid)
+
+Counterexample row:
+ p | q | p → q | q | ∴ p |
+---+---+-------+---+-----+
+ F | T |   T   | T |  F  |
+
+With p = F, q = T every premise is TRUE but the conclusion is FALSE.
+
+==================================================================
+Test case 5
+==================================================================
+Argument : p → q, ¬p  ∴  ¬q
+Result   : False   (the argument is NOT valid)
+
+Counterexample row:
+ p | q | p → q | ¬p | ∴ ¬q |
+---+---+-------+----+------+
+ F | T |   T   | T  |  F   |
+
+With p = F, q = T every premise is TRUE but the conclusion is FALSE.
+
+==================================================================
+Test case 6
+==================================================================
+Argument : (p → q) ∧ (r → s), p ∨ r  ∴  q ∨ s
+Result   : Valid
+
+ p | q | r | s | (p → q) ∧ (r → s) | p ∨ r | ∴ q ∨ s |
+---+---+---+---+-------------------+-------+---------+
+ T | T | T | T |         T         |   T   |    T    |  <-- critical row
+ T | T | T | F |         F         |   T   |    T    |
+ T | T | F | T |         T         |   T   |    T    |  <-- critical row
+ T | T | F | F |         T         |   T   |    T    |  <-- critical row
+ T | F | T | T |         F         |   T   |    T    |
+ T | F | T | F |         F         |   T   |    F    |
+ T | F | F | T |         F         |   T   |    T    |
+ T | F | F | F |         F         |   T   |    F    |
+ F | T | T | T |         T         |   T   |    T    |  <-- critical row
+ F | T | T | F |         F         |   T   |    T    |
+ F | T | F | T |         T         |   F   |    T    |
+ F | T | F | F |         T         |   F   |    T    |
+ F | F | T | T |         T         |   T   |    T    |  <-- critical row
+ F | F | T | F |         F         |   T   |    F    |
+ F | F | F | T |         T         |   F   |    T    |
+ F | F | F | F |         T         |   F   |    F    |
+
+Critical rows (all premises true): 5. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+Summary of the test cases
+---------------------------------------
+Test 1: Valid
+Test 2: Valid
+Test 3: Valid
+Test 4: False
+Test 5: False
+Test 6: Valid
+
+-------------------- MENU --------------------
+1. Test the 9 rules of inference
+2. Run the 6 test cases from the project
+3. Test your own argument
+0. Exit
+Enter choice: 3
+Number of premises (1-8): 3
+Premise 1: p | q
+Premise 2: p -> r
+Premise 3: q -> r
+Conclusion: r
+
+==================================================================
+Your own argument
+==================================================================
+Argument : p ∨ q, p → r, q → r  ∴  r
+Result   : Valid
+
+ p | q | r | p ∨ q | p → r | q → r | ∴ r |
+---+---+---+-------+-------+-------+-----+
+ T | T | T |   T   |   T   |   T   |  T  |  <-- critical row
+ T | T | F |   T   |   F   |   F   |  F  |
+ T | F | T |   T   |   T   |   T   |  T  |  <-- critical row
+ T | F | F |   T   |   F   |   T   |  F  |
+ F | T | T |   T   |   T   |   T   |  T  |  <-- critical row
+ F | T | F |   T   |   T   |   F   |  F  |
+ F | F | T |   F   |   T   |   T   |  T  |
+ F | F | F |   F   |   T   |   T   |  F  |
+
+Critical rows (all premises true): 3. The conclusion is TRUE in every critical row, so the argument is VALID.
+
+-------------------- MENU --------------------
+1. Test the 9 rules of inference
+2. Run the 6 test cases from the project
+3. Test your own argument
+0. Exit
+Enter choice: 0
+
+Program ended.

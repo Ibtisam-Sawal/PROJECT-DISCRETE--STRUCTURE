@@ -1,0 +1,172 @@
+=============================================================
+        Q2  Graph Theory - Adjacency Matrix Program
+=============================================================
+
+Choose the graph:
+1. Test Graph 1 (A, B, C, D, E, F, G)
+2. Test Graph 2 (students S1-S3 and courses C1-C4)
+3. Enter my own graph (vertices, edges)
+Enter choice: 1
+Test Graph 1 loaded (7 vertices, 8 edges).
+
+Adjacency matrix (7 vertices, 8 edges):
+      A   B   C   D   E   F   G   
+  A   0   1   1   0   0   0   0   
+  B   1   0   0   1   0   0   0   
+  C   1   0   0   1   0   0   0   
+  D   0   1   1   0   1   0   0   
+  E   0   0   0   1   0   1   1   
+  F   0   0   0   0   1   0   1   
+  G   0   0   0   0   1   1   0   
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 1
+
+================ PART (a) : BIPARTITE CHECK ================
+
+Adjacency matrix (7 vertices, 8 edges):
+      A   B   C   D   E   F   G   
+  A   0   1   1   0   0   0   0   
+  B   1   0   0   1   0   0   0   
+  C   1   0   0   1   0   0   0   
+  D   0   1   1   0   1   0   0   
+  E   0   0   0   1   0   1   1   
+  F   0   0   0   0   1   0   1   
+  G   0   0   0   0   1   1   0   
+
+BFS 2-colouring, round 1 (every component is checked):
+Edge F-G joins two vertices of the SAME colour.
+Result: the graph is NOT bipartite.
+Odd cycle that prevents it (length 3): E - F - G - E
+
+Modification: subdivide edge E-G with a new vertex H (remove E-G, add E-H and H-G).
+The odd cycle becomes one edge longer, so its length is now even.
+
+Adjacency matrix (8 vertices, 9 edges):
+      A   B   C   D   E   F   G   H   
+  A   0   1   1   0   0   0   0   0   
+  B   1   0   0   1   0   0   0   0   
+  C   1   0   0   1   0   0   0   0   
+  D   0   1   1   0   1   0   0   0   
+  E   0   0   0   1   0   1   0   1   
+  F   0   0   0   0   1   0   1   0   
+  G   0   0   0   0   0   1   0   1   
+  H   0   0   0   0   1   0   1   0   
+
+BFS 2-colouring, round 2 (every component is checked):
+Components checked: 1
+Result: the graph IS bipartite. The two disjoint vertex sets are:
+Set 1 = {A, D, F, H}
+Set 2 = {B, C, E, G}
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 2
+
+================ PART (b) : HAMILTONIAN GRAPH ================
+
+Starting graph: 8 vertices, 9 edges (bipartite).
+Set 1 = {A, D, F, H}
+Set 2 = {B, C, E, G}
+
+Step 1: searching for a Hamiltonian circuit and path (backtracking)
+Hamiltonian circuit: NONE
+Hamiltonian path   : {B, A, C, D, E, F, G, H}
+
+Step 2: reason why there is no circuit
+  D-E is a BRIDGE: a circuit would have to cross it twice.
+  Vertices of degree 2 (both of their edges are forced in a circuit): A B C F G H 
+
+Step 3: modification - edges between Set 1 and Set 2 that create a circuit:
+  1. B-F
+  2. B-H
+  3. C-F
+  4. C-H
+Choose the edge to add (number): 3
+Added edge C-F (C and F are in different sets, so the graph stays bipartite).
+
+Adjacency matrix (8 vertices, 10 edges):
+      A   B   C   D   E   F   G   H   
+  A   0   1   1   0   0   0   0   0   
+  B   1   0   0   1   0   0   0   0   
+  C   1   0   0   1   0   1   0   0   
+  D   0   1   1   0   1   0   0   0   
+  E   0   0   0   1   0   1   0   1   
+  F   0   0   1   0   1   0   1   0   
+  G   0   0   0   0   0   1   0   1   
+  H   0   0   0   0   1   0   1   0   
+
+Step 4: re-check
+Hamiltonian circuit: {A, B, D, E, H, G, F, C, A}
+Bipartite check after the modification: still BIPARTITE
+Set 1 = {A, D, F, H}
+Set 2 = {B, C, E, G}
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 3
+
+================ PART (c) : KRUSKAL'S ALGORITHM ================
+
+Requirement 1: weighted - give every edge a positive weight
+Use the weights from the project table? (y/n): y
+  A-B = 4
+  A-C = 6
+  B-D = 5
+  C-D = 3
+  C-F = 9
+  D-E = 8
+  E-F = 2
+  E-H = 3
+  F-G = 7
+  G-H = 4
+
+Requirement 2: undirected - adjacency matrix is symmetric, so the graph is undirected.
+
+Requirement 3: connected
+  Number of components: 1
+  The graph is connected.
+
+Edges sorted by weight:
+  E-F(2) C-D(3) E-H(3) A-B(4) G-H(4) B-D(5) A-C(6) F-G(7) D-E(8) C-F(9)
+
+Kruskal's algorithm (Union-Find detects cycles):
+  E-F (2)  ACCEPTED
+  C-D (3)  ACCEPTED
+  E-H (3)  ACCEPTED
+  A-B (4)  ACCEPTED
+  G-H (4)  ACCEPTED
+  B-D (5)  ACCEPTED
+  A-C (6)  REJECTED (would form a cycle)
+  F-G (7)  REJECTED (would form a cycle)
+  D-E (8)  ACCEPTED
+
+MST edges (7): E-F (2), C-D (3), E-H (3), A-B (4), G-H (4), B-D (5), D-E (8)
+Total weight = 29
+
+------------------------- MENU -------------------------
+1. Check if the graph is bipartite and, if not, make it bipartite (Part a)
+2. Make the bipartite graph Hamiltonian (Part b)
+3. Make the graph Kruskal-ready and find its MST (Part c)
+4. Show the adjacency matrix
+5. Load another graph
+0. Exit
+Enter choice: 0
+
+Program ended.
