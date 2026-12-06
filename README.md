@@ -146,24 +146,3 @@ Part (c)  Weights (answer y to use the project table), undirected check,
 
 Run order for Graph 1: choose 1, then menu 1, 2 (pick 3), 3 (answer y).
 Run order for Graph 2: choose 2, then menu 1, 3 (answer y).
-
-
-7. VIVA POINTS
----------------------------------------------------------------------
- * Why a tree?  Each operator is a node and its operands are children, so
-   a law is just a small change of the tree (for example De Morgan turns
-   a NOT above an AND into an OR of two NOTs).
- * Why stacks?  The shunting-yard method keeps operators on one stack and
-   built sub-trees on another, which handles precedence and brackets.
- * Why does it always stop?  Most laws make the tree smaller, the others
-   only reorder it in one direction, and the step/size limits stop any
-   very large case (for example many ↔ inside each other).
- * Truth-table check: 2^n rows (n <= 4), original and final must match.
- * Q1 (b): an argument is valid exactly when (premises) → conclusion is a
-   tautology, which is what the critical-row test checks.
- * Bipartite = no odd cycle. Adding a vertex in the middle of one edge
-   makes that cycle one longer (even).
- * Hamiltonian circuit needs every vertex once; a bridge would have to be
-   crossed twice, so no circuit is possible until a second route is added.
- * Kruskal: take edges from lightest to heaviest and skip any edge whose
-   two ends already have the same Union-Find root (it would close a cycle).
